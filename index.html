@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Sri Tirumala Digital Photo Studio | Tekkali</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="#home" class="logo">Sri Tirumala Studio</a>
+        <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">
+            <i class="fas fa-bars" id="menuIcon"></i>
+        </button>
+        <nav id="mainNav">
+            <ul class="nav-links">
+                <li><a href="#home" onclick="closeMobileMenu()">Home</a></li>
+                <li><a href="#services" onclick="closeMobileMenu()">Portfolio</a></li>
+                <li><a href="#videos" onclick="closeMobileMenu()">Videos</a></li>
+                <li><a href="#estimator" onclick="closeMobileMenu()">Bookings & Flex</a></li>
+                <li><a href="#contact" onclick="closeMobileMenu()">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <span class="badge">Trusted Photo Studio in Tekkali</span>
+            <h1>Framing Your Best <span>Memories</span> For Life</h1>
+            <p>From candid wedding stories and 4K cinematic videos to half-saree albums and outdoor flex printing—we handle every detail at our Main Road studio.</p>
+            <div class="hero-btns">
+                <a href="#services" class="btn-primary">See Our Work</a>
+                <a href="#videos" class="btn-secondary"><i class="fab fa-youtube"></i> Watch Films</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services-section">
+        <div class="section-header">
+            <h2>Our Work & Services</h2>
+            <p>Tap on any category to browse sample albums and tap any photo to zoom</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card" onclick="openModal('wedding')">
+                <div class="card-img-wrapper">
+                    <img src="images/wed1.jpeg" alt="Wedding Photography Tekkali">
+                </div>
+                <div class="card-content">
+                    <h3>Wedding & Pre-Wedding</h3>
+                    <p>Traditional muhurtham coverage, candid shoots, drone visuals, and custom Karizma designer albums.</p>
+                    <div class="card-footer">
+                        <span class="tag">10 Sample Photos</span>
+                        <span class="view-gallery-btn">Open Gallery <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="service-card" onclick="openModal('functions')">
+                <div class="card-img-wrapper">
+                    <img src="images/fun1.jpeg" alt="Half-Saree and Functions">
+                </div>
+                <div class="card-content">
+                    <h3>Half-Saree & Family Events</h3>
+                    <p>Voni functions, cradle ceremonies, birthdays, and family gatherings shot with studio-grade lighting.</p>
+                    <div class="card-footer">
+                        <span class="tag">12 Sample Photos</span>
+                        <span class="view-gallery-btn">Open Gallery <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="service-card" onclick="openModal('ledwalls')">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80" alt="LED Wall and Crane Setup">
+                </div>
+                <div class="card-content">
+                    <h3>LED Walls & Jimmy Jib Crane</h3>
+                    <p>Bright stage LED screens, live video mixing, and crane coverage for receptions and large events.</p>
+                    <div class="card-footer">
+                        <span class="tag">Event Setup</span>
+                        <span class="view-gallery-btn">Open Gallery <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="service-card" onclick="openModal('flex')">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80" alt="Flex and Vinyl Printing">
+                </div>
+                <div class="card-content">
+                    <h3>Flex Banners & Vinyl Print</h3>
+                    <p>Star flex, wedding welcome boards, shop glow signs, political hoardings, and vinyl stickers.</p>
+                    <div class="card-footer">
+                        <span class="tag">Custom Print</span>
+                        <span class="view-gallery-btn">Open Gallery <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="videos" class="videos-section">
+        <div class="section-header">
+            <h2>Cinematic Films & Event Highlights</h2>
+            <p>Watch our latest wedding teasers, traditional highlights, and studio productions</p>
+        </div>
+
+        <div class="videos-grid">
+            <div class="video-card">
+                <iframe src="https://www.youtube.com/embed/K1zF-nF33d4" title="Sri Tirumala Studio Video 1" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-card">
+                <iframe src="https://www.youtube.com/embed/dkkONEk5NVA" title="Sri Tirumala Studio Video 2" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-card">
+                <iframe src="https://www.youtube.com/embed/ujON4jIsOAs" title="Sri Tirumala Studio Video 3" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-card">
+                <iframe src="https://www.youtube.com/embed/r78pk7HobCU" title="Sri Tirumala Studio Video 4" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-card">
+                <iframe src="https://www.youtube.com/embed/SNUZgXKUT_c" title="Sri Tirumala Studio Video 5" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-card">
+                <iframe src="https://www.youtube.com/embed/ITvSckRWGjE" title="Sri Tirumala Studio Video 6" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-card">
+                <iframe src="https://www.youtube.com/embed/6tthh-myMyo" title="Sri Tirumala Studio Video 7" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-card">
+                <iframe src="https://www.youtube.com/embed/VO3c_KbmenQ" title="Sri Tirumala Studio Video 8" allowfullscreen loading="lazy"></iframe>
+            </div>
+        </div>
+
+        <div class="yt-channel-cta">
+            <a href="https://www.youtube.com/@thirumalst2967" target="_blank" class="yt-btn">
+                <i class="fab fa-youtube"></i> Visit YouTube Channel (@thirumalst2967)
+            </a>
+        </div>
+    </section>
+
+    <section id="estimator" class="estimator-section">
+        <div class="section-header">
+            <h2>Event Booking & Flex Size Tool</h2>
+            <p>Send your event date directly on WhatsApp for package details, or calculate your banner size</p>
+        </div>
+
+        <div class="estimator-box">
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="switchTab('eventTab', this)"><i class="fas fa-camera"></i> Event Date Inquiry</button>
+                <button class="tab-btn" onclick="switchTab('flexTab', this)"><i class="fas fa-ruler-combined"></i> Flex Sq.Ft Calculator</button>
+            </div>
+
+            <div id="eventTab" class="tab-content active">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="eventType">Occasion / Requirement</label>
+                        <select id="eventType">
+                            <option value="Wedding Basic">Wedding Basic</option>
+                            <option value="Wedding Standard with Cinematic">Wedding Standard with Cinematic</option>
+                            <option value="Premium Wedding & Drone">Premium Wedding & Drone</option>
+                            <option value="Half-Saree / Function">Half-Saree / Function</option>
+                            <option value="Housewarming Event">Housewarming Event</option>
+                            <option value="LED Wall / Live Mixing">LED Wall / Live Mixing</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventDate">Function Date</label>
+                        <input type="date" id="eventDate">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="eventLocation">Venue / Village</label>
+                        <input type="text" id="eventLocation" placeholder="e.g., Tekkali, Kotabommali, Palasa">
+                    </div>
+                    <div class="form-group">
+                        <label for="clientName">Your Name</label>
+                        <input type="text" id="clientName" placeholder="Enter your name">
+                    </div>
+                </div>
+
+                <button class="whatsapp-btn full-width" onclick="bookEventWhatsApp()">
+                    <i class="fab fa-whatsapp"></i> Ask Package Details on WhatsApp
+                </button>
+            </div>
+
+            <div id="flexTab" class="tab-content">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="flexWidth">Width (Feet)</label>
+                        <input type="number" id="flexWidth" value="10" min="1" oninput="calcSqFt()">
+                    </div>
+                    <div class="form-group">
+                        <label for="flexHeight">Height (Feet)</label>
+                        <input type="number" id="flexHeight" value="6" min="1" oninput="calcSqFt()">
+                    </div>
+                </div>
+                <div class="sqft-display">
+                    Total Print Area: <strong id="totalSqFt">60</strong> Sq.Ft
+                </div>
+                <button class="whatsapp-btn full-width" onclick="bookFlexWhatsApp()">
+                    <i class="fab fa-whatsapp"></i> Send Size on WhatsApp
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="faq-section">
+        <div class="section-header">
+            <h2>Common Questions</h2>
+        </div>
+        <div class="faq-container">
+            <div class="faq-item">
+                <h4>How many days in advance should we confirm a wedding date?</h4>
+                <p>During peak muhurtham months, booking 3 to 4 weeks ahead helps us lock in our candid team, drone pilot, and LED screens for your date.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Do you cover functions outside Tekkali town?</h4>
+                <p>Yes, we regularly cover weddings and events across Kotabommali, Palasa, Narasannapeta, Nandigam, and nearby villages.</p>
+            </div>
+            <div class="faq-item">
+                <h4>How soon do we get our Karizma album after selecting photos?</h4>
+                <p>Once you finalize the photo selection, sheet designing and printing usually take 10 to 15 working days.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h2>Sri Tirumala Digital Photo Studio</h2>
+                <p class="contact-subtitle">Drop by our studio near RTC Complex to view sample Karizma albums or call us directly to discuss your event.</p>
+
+                <div class="owner-card">
+                    <img src="images/owner.jpeg" onerror="this.onerror=null; this.src='images/owner.jpg';" alt="Mangi Venkataramana" class="owner-photo">
+                    <div>
+                        <span class="info-label"><i class="fas fa-user-tie"></i> Studio Owner</span>
+                        <p class="owner-name">Mangi Venkataramana</p>
+                        <p class="owner-sub">Lead Photographer & Director</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label"><i class="fas fa-map-marker-alt"></i> Studio Address</span>
+                    <p class="info-value">
+                        <a href="https://maps.google.com/?q=Sri+Tirumala+Digital+Photo+Studio+Tekkali" target="_blank">
+                            Main Road, Near RTC Complex, Tekkali, Srikakulam Dist., AP - 532201
+                        </a>
+                    </p>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label"><i class="fas fa-envelope"></i> Email</span>
+                    <p class="info-value">thirumalast78@gmail.com</p>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label"><i class="fas fa-phone-alt"></i> Call / WhatsApp</span>
+                    <p class="info-value">+91 95024 55300</p>
+                </div>
+
+                <div class="social-links-row">
+                    <a href="https://wa.me/919502455300?text=Hello%20Sri%20Tirumala%20Studio,%20I%20want%20to%20enquire%20about%20event%20photography." target="_blank" class="whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> Message on WhatsApp
+                    </a>
+                    <a href="https://www.youtube.com/@thirumalst2967" target="_blank" class="yt-outline-btn">
+                        <i class="fab fa-youtube"></i> YouTube
+                    </a>
+                </div>
+            </div>
+
+            <div class="map-box">
+                <iframe 
+                    src="https://www.google.com/maps?q=Tekkali,+Andhra+Pradesh+532201&output=embed" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Sri Tirumala Digital Photo Studio & Lab, Tekkali. All Rights Reserved.</p>
+        <p class="credit">Designed & Developed by <span>Tekkali Digital & Web Solutions Hub</span></p>
+    </footer>
+
+    <a href="https://wa.me/919502455300?text=Hello%20Sri%20Tirumala%20Studio,%20I%20visited%20your%20website%20and%20want%20to%20enquire." target="_blank" class="floating-whatsapp" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span>Chat With Us</span>
+    </a>
+
+    <div id="galleryModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Gallery</h2>
+            <p id="modalDesc">Tap any image below to view full screen and zoom.</p>
+            <div id="modalGalleryGrid" class="modal-gallery-grid"></div>
+            <div class="modal-footer">
+                <p id="modalSpecs"></p>
+                <a id="modalBookBtn" href="#" target="_blank" class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> Enquire for Similar Shoot
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div id="lightboxModal" class="lightbox">
+        <button class="lb-close" onclick="closeLightbox()" title="Close">&times;</button>
+        <button class="lb-zoom" onclick="toggleZoom()" title="Zoom In / Out"><i class="fas fa-search-plus" id="zoomIcon"></i></button>
+        <button class="lb-nav lb-prev" onclick="changePhoto(-1)" title="Previous Photo"><i class="fas fa-chevron-left"></i></button>
+        <div class="lb-img-container" id="lbTouchArea" onclick="toggleZoom()">
+            <img id="lightboxImg" src="" alt="Full View">
+        </div>
+        <button class="lb-nav lb-next" onclick="changePhoto(1)" title="Next Photo"><i class="fas fa-chevron-right"></i></button>
+        <div class="lb-counter" id="lbCounter">1 / 10</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
