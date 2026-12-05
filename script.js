@@ -13,17 +13,17 @@ const weddingImagesPool = [
 
 const functionsImagesPool = [
     "images/fun1.jpeg",
-    "images/func1.jpg.jpeg",
-    "images/func2.jpg.jpeg",
-    "images/func3.jpeg",
-    "images/func4.jpeg",
+    "images/func2.jpg",
+    "images/func3.jpg",
+    "images/func4.jpg",
     "images/func5.jpeg",
     "images/func6.jpeg",
     "images/func7.jpeg",
     "images/func8.jpeg",
     "images/func9.jpeg",
+    "images/func10.jpeg",
     "images/func11.jpeg",
-    "images/func12.jpeg"
+    "images/func12.jpg"
 ];
 
 const ledWallsImagesPool = [
@@ -40,13 +40,13 @@ const flexImagesPool = [
 const galleryData = {
     wedding: {
         title: "Wedding & Pre-Wedding Gallery",
-        desc: "Tap any photo below to enlarge, zoom, or slide through the album.",
+        desc: "Tap any album sheet below to enlarge, swipe across, or zoom in.",
         specs: "Includes: Traditional + Candid Photography, 4K Video & Custom Designer Album.",
         images: weddingImagesPool
     },
     functions: {
         title: "Half-Saree & Family Functions",
-        desc: "Tap any photo below to enlarge, zoom, or slide through the album.",
+        desc: "Tap any album sheet below to enlarge, swipe across, or zoom in.",
         specs: "Includes: Full Event Photo Coverage, Edited Digital Copy & Printed Album.",
         images: functionsImagesPool
     },
@@ -86,11 +86,31 @@ function closeMobileMenu() {
     icon.classList.replace("fa-times", "fa-bars");
 }
 
+// Smart image extension fallback (.jpeg <-> .jpg <-> .jpg.jpeg)
+function attachSmartFallback(imgElement, originalPath) {
+    const base = originalPath.replace(/\.(jpeg|jpg|png)$/i, "");
+    const candidates = [
+        originalPath,
+        `${base}.jpeg`,
+        `${base}.jpg`,
+        `${base}.jpg.jpeg`
+    ];
+    let attempt = 0;
+    imgElement.onerror = function () {
+        attempt++;
+        if (attempt < candidates.length) {
+            this.src = candidates[attempt];
+        } else {
+            this.onerror = null;
+        }
+    };
+}
+
 function openModal(category) {
     const data = galleryData[category];
     if (!data) return;
 
-    currentAlbum = data.images;
+    currentAlbum = [];
 
     document.getElementById("modalTitle").innerText = data.title;
     document.getElementById("modalDesc").innerText = data.desc;
@@ -102,8 +122,13 @@ function openModal(category) {
     data.images.forEach((path, idx) => {
         const img = document.createElement("img");
         img.src = path;
-        img.alt = data.title;
-        img.onclick = () => openLightbox(idx);
+        img.alt = `${data.title} - ${idx + 1}`;
+        attachSmartFallback(img, path);
+        img.onclick = () => {
+            // Collect resolved src values from loaded gallery thumbnails
+            currentAlbum = Array.from(grid.querySelectorAll("img")).map(el => el.src);
+            openLightbox(idx);
+        };
         grid.appendChild(img);
     });
 
@@ -123,6 +148,8 @@ function openLightbox(index) {
     currentIndex = index;
     updateLightbox();
     document.getElementById("lightboxModal").classList.add("open");
+    const container = document.getElementById("lbTouchArea");
+    if (container) container.scrollLeft = 0;
 }
 
 function closeLightbox() {
@@ -135,6 +162,8 @@ function updateLightbox() {
     imgEl.src = currentAlbum[currentIndex];
     document.getElementById("lbCounter").innerText = `${currentIndex + 1} / ${currentAlbum.length}`;
     resetZoom();
+    const container = document.getElementById("lbTouchArea");
+    if (container) container.scrollLeft = 0;
 }
 
 function changePhoto(step) {
@@ -161,33 +190,6 @@ function resetZoom() {
     icon.classList.replace("fa-search-minus", "fa-search-plus");
 }
 
-// Mobile Touch Swipe Support for Lightbox
-let touchStartX = 0;
-let touchEndX = 0;
-
-const touchArea = document.getElementById("lbTouchArea");
-if (touchArea) {
-    touchArea.addEventListener("touchstart", (e) => {
-        touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-
-    touchArea.addEventListener("touchend", (e) => {
-        touchEndX = e.changedTouches[0].screenX;
-        handleSwipe();
-    }, { passive: true });
-}
-
-function handleSwipe() {
-    const diff = touchStartX - touchEndX;
-    if (Math.abs(diff) > 45) {
-        if (diff > 0) {
-            changePhoto(1);
-        } else {
-            changePhoto(-1);
-        }
-    }
-}
-
 document.addEventListener("keydown", function (e) {
     const lb = document.getElementById("lightboxModal");
     if (!lb.classList.contains("open")) return;
@@ -199,12 +201,8 @@ document.addEventListener("keydown", function (e) {
 
 window.onclick = function (e) {
     const modal = document.getElementById("galleryModal");
-    const lb = document.getElementById("lightboxModal");
     if (e.target === modal) {
         closeModal();
-    }
-    if (e.target === lb) {
-        closeLightbox();
     }
 };
 
