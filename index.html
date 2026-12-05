@@ -46,7 +46,7 @@
         <div class="services-grid">
             <div class="service-card" onclick="openModal('wedding')">
                 <div class="card-img-wrapper">
-                    <img src="images/wed1.jpeg" alt="Wedding Photography Tekkali">
+                    <img src="images/wed1.jpeg" onerror="this.onerror=null; this.src='images/wed1.jpg';" alt="Wedding Photography Tekkali">
                 </div>
                 <div class="card-content">
                     <h3>Wedding & Pre-Wedding</h3>
@@ -60,7 +60,7 @@
 
             <div class="service-card" onclick="openModal('functions')">
                 <div class="card-img-wrapper">
-                    <img src="images/fun1.jpeg" alt="Half-Saree and Functions">
+                    <img src="images/fun1.jpeg" onerror="this.onerror=null; this.src='images/func1.jpg';" alt="Half-Saree and Functions">
                 </div>
                 <div class="card-content">
                     <h3>Half-Saree & Family Events</h3>
@@ -237,7 +237,7 @@
                 <p class="contact-subtitle">Drop by our studio near RTC Complex to view sample Karizma albums or call us directly to discuss your event.</p>
 
                 <div class="owner-card">
-                    <img src="images/owner.jpeg" onerror="this.onerror=null; this.src='images/owner.jpg';" alt="Mangi Venkataramana" class="owner-photo">
+                    <img src="images/Owner.jpeg" onerror="this.onerror=null; this.src='images/owner.jpeg';" alt="Mangi Venkataramana" class="owner-photo">
                     <div>
                         <span class="info-label"><i class="fas fa-user-tie"></i> Studio Owner</span>
                         <p class="owner-name">Mangi Venkataramana</p>
@@ -301,7 +301,7 @@
         <div class="modal-content">
             <span class="close-modal" onclick="closeModal()">&times;</span>
             <h2 id="modalTitle">Gallery</h2>
-            <p id="modalDesc">Tap any image below to view full screen and zoom.</p>
+            <p id="modalDesc">Tap any album sheet below to enlarge, swipe across, or zoom in.</p>
             <div id="modalGalleryGrid" class="modal-gallery-grid"></div>
             <div class="modal-footer">
                 <p id="modalSpecs"></p>
@@ -313,10 +313,11 @@
     </div>
 
     <div id="lightboxModal" class="lightbox">
+        <div class="lb-hint">Swipe left/right to view sheet</div>
         <button class="lb-close" onclick="closeLightbox()" title="Close">&times;</button>
         <button class="lb-zoom" onclick="toggleZoom()" title="Zoom In / Out"><i class="fas fa-search-plus" id="zoomIcon"></i></button>
         <button class="lb-nav lb-prev" onclick="changePhoto(-1)" title="Previous Photo"><i class="fas fa-chevron-left"></i></button>
-        <div class="lb-img-container" id="lbTouchArea" onclick="toggleZoom()">
+        <div class="lb-img-container" id="lbTouchArea">
             <img id="lightboxImg" src="" alt="Full View">
         </div>
         <button class="lb-nav lb-next" onclick="changePhoto(1)" title="Next Photo"><i class="fas fa-chevron-right"></i></button>
